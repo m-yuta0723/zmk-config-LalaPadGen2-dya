@@ -1,4 +1,70 @@
 #include "lalapadgen2.dtsi"
+#include <dt-bindings/zmk/keys.h>
+
+// DYA Studio の Trackball タブから速度・回転・スクロールを調整できるようにする
+// 初期値は倍率 1/1（既存の zip_xy_scaler / zip_scroll_scaler の挙動を変えない）
+/ {
+    tp_mouse_R: tp_mouse_R {
+        compatible = "zmk,input-processor-runtime";
+        processor-label = "padR";
+        type = <INPUT_EV_REL>;
+        x-codes = <INPUT_REL_X>;
+        y-codes = <INPUT_REL_Y>;
+        scale-multiplier = <1>;
+        scale-divisor = <1>;
+        rotation-degrees = <0>;
+        track-remainders;
+        temp-layer-transparent-behavior = <&trans>;
+        temp-layer-kp-behavior = <&kp>;
+        temp-layer-keep-keycodes = <LEFT_CONTROL LEFT_SHIFT LEFT_ALT LEFT_GUI RIGHT_CONTROL RIGHT_SHIFT RIGHT_ALT RIGHT_GUI>;
+        #input-processor-cells = <0>;
+    };
+    tp_scroll_R: tp_scroll_R {
+        compatible = "zmk,input-processor-runtime";
+        processor-label = "scrollR";
+        type = <INPUT_EV_REL>;
+        x-codes = <INPUT_REL_HWHEEL>;
+        y-codes = <INPUT_REL_WHEEL>;
+        scale-multiplier = <1>;
+        scale-divisor = <1>;
+        rotation-degrees = <0>;
+        track-remainders;
+        temp-layer-transparent-behavior = <&trans>;
+        temp-layer-kp-behavior = <&kp>;
+        temp-layer-keep-keycodes = <LEFT_CONTROL LEFT_SHIFT LEFT_ALT LEFT_GUI RIGHT_CONTROL RIGHT_SHIFT RIGHT_ALT RIGHT_GUI>;
+        #input-processor-cells = <0>;
+    };
+    tp_mouse_L: tp_mouse_L {
+        compatible = "zmk,input-processor-runtime";
+        processor-label = "padL";
+        type = <INPUT_EV_REL>;
+        x-codes = <INPUT_REL_X>;
+        y-codes = <INPUT_REL_Y>;
+        scale-multiplier = <1>;
+        scale-divisor = <1>;
+        rotation-degrees = <0>;
+        track-remainders;
+        temp-layer-transparent-behavior = <&trans>;
+        temp-layer-kp-behavior = <&kp>;
+        temp-layer-keep-keycodes = <LEFT_CONTROL LEFT_SHIFT LEFT_ALT LEFT_GUI RIGHT_CONTROL RIGHT_SHIFT RIGHT_ALT RIGHT_GUI>;
+        #input-processor-cells = <0>;
+    };
+    tp_scroll_L: tp_scroll_L {
+        compatible = "zmk,input-processor-runtime";
+        processor-label = "scrollL";
+        type = <INPUT_EV_REL>;
+        x-codes = <INPUT_REL_HWHEEL>;
+        y-codes = <INPUT_REL_WHEEL>;
+        scale-multiplier = <1>;
+        scale-divisor = <1>;
+        rotation-degrees = <0>;
+        track-remainders;
+        temp-layer-transparent-behavior = <&trans>;
+        temp-layer-kp-behavior = <&kp>;
+        temp-layer-keep-keycodes = <LEFT_CONTROL LEFT_SHIFT LEFT_ALT LEFT_GUI RIGHT_CONTROL RIGHT_SHIFT RIGHT_ALT RIGHT_GUI>;
+        #input-processor-cells = <0>;
+    };
+};
 
 &default_transform {
     col-offset = <6>;
@@ -17,8 +83,42 @@
 
 &trackpad_listener_R {
     status = "okay";
+    input-processors = <&trackpad_key_behaviors_R>,
+                       <&zip_xy_scaler 1 5>,
+                       <&zip_scroll_scaler 1 12>,
+                       <&zip_dynamic_xy_scaler>,
+                       <&zip_dynamic_scroll_scaler>,
+                       <&tp_mouse_R>,
+                       <&tp_scroll_R>;
+    lowspeedmode {
+        layers = <1>,<2>;
+        input-processors = <&trackpad_key_behaviors_R>,
+                           <&zip_xy_scaler 1 15>,
+                           <&zip_scroll_scaler 1 40>,
+                           <&zip_dynamic_xy_scaler>,
+                           <&zip_dynamic_scroll_scaler>,
+                           <&tp_mouse_R>,
+                           <&tp_scroll_R>;
+    };
     device = <&iqs9151>;
 };
 &trackpad_listener_L {
     status = "okay";
+    input-processors = <&trackpad_key_behaviors_L>,
+                       <&zip_xy_scaler 1 5>,
+                       <&zip_scroll_scaler 1 12>,
+                       <&zip_dynamic_xy_scaler>,
+                       <&zip_dynamic_scroll_scaler>,
+                       <&tp_mouse_L>,
+                       <&tp_scroll_L>;
+    lowspeedmode {
+        layers = <1>,<2>;
+        input-processors = <&trackpad_key_behaviors_L>,
+                           <&zip_xy_scaler 1 15>,
+                           <&zip_scroll_scaler 1 40>,
+                           <&zip_dynamic_xy_scaler>,
+                           <&zip_dynamic_scroll_scaler>,
+                           <&tp_mouse_L>,
+                           <&tp_scroll_L>;
+    };
 };

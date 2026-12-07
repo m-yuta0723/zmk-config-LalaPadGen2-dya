@@ -1,10 +1,13 @@
 ---
 include:
-  - board: seeeduino_xiao_ble
+  # 右手側（セントラル / PCとつなぐ側）: DYA Studio 対応
+  - board: xiao_ble//zmk
     shield: lalapadgen2_right rgbled_adapter
     snippet: studio-rpc-usb-uart
-  - board: seeeduino_xiao_ble
+    artifact-name: lalapadgen2_right_dya
+  # 左手側（ペリフェラル）
+  - board: xiao_ble//zmk
     shield: lalapadgen2_left rgbled_adapter
-  - board: seeeduino_xiao_ble
+    artifact-name: lalapadgen2_left_dya
+  - board: xiao_ble//zmk
     shield: settings_reset
- 

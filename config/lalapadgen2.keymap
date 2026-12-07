@@ -113,6 +113,12 @@
 &trans   &trans   &trans   &trans   &trans                   &trans                         &trans                         &trans                         &trans                         &trans
             >;
         };
+
+        // DYA Studio からレイヤーを追加するための予約レイヤー
+        extra1 { status = "reserved"; };
+        extra2 { status = "reserved"; };
+        extra3 { status = "reserved"; };
+        extra4 { status = "reserved"; };
     };
 
     conditional_layers {

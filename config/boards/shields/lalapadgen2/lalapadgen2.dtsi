@@ -219,6 +219,11 @@
    };
 };
 
+// NFC ピン (P0.09 / P0.10) を GPIO として使う（充電LED用）
+&uicr {
+    nfct-pins-as-gpios;
+};
+
 // TrackPad on I2C
 &xiao_i2c {
 status = "okay";

@@ -21,5 +21,11 @@
 
 1. GitHub Actions でビルドされたファームウェアを書き込む（右: `lalapadgen2_right_dya`、左: `lalapadgen2_left_dya`）
 2. 右手側を USB で PC につなぎ、Chrome / Edge で <https://studio.dya.cormoran.works/> を開いて接続する
+3. BLE で接続する場合（Mac / Windows）
+   1. 先に OS の Bluetooth 設定でキーボードをペアリング・接続しておく
+   2. システムレイヤー（レイヤー1 と 2 を同時に押した状態）の 2 段目右端にある `&studio_unlock` を押す
+   3. DYA Studio で「BLE」を押し、一覧に出た「LalapadGen2」を選ぶ
+
+   ※ `CONFIG_ZMK_STUDIO_LOCKING=y` のため、USB 接続でも DYA Studio からロック解除を求められたら `&studio_unlock` を押してください（操作がないまま 10 分たつと再ロックされます）。
 
 元のファームウェアから切り替えるときは、念のため `settings_reset` を左右に書き込んでから新しいファームウェアを書き込み、左右を再ペアリングしてください。
